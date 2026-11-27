@@ -4,10 +4,12 @@ Two pixel "Learn-by-Living" games built from Mr. Money Mustache's article
 *Will the AI Bubble Destroy our Retirement?* (Sep 25, 2026), following
 *The Learn-by-Living Game Bible*. Both are fan-made and not affiliated with Mr. Money Mustache.
 
-| Game | Play locally | Play online (private to you until you share it) |
-|---|---|---|
-| **Stash Valley**: town sim, about 15 min | double-click `stash-valley.html` | https://claude.ai/artifact/Eu2FV6NjYZ546FUUWogq1N |
-| **Stash Valley Quest**: RPG, about 25–40 min | double-click `stash-valley-rpg.html` | https://claude.ai/artifact/8iVsf2e6S7MuewPZ45Y3uz |
+**Play now:** https://mrmeeseeks.github.io/stash-valley/ (a public start page with both games)
+
+| Game | Play on the web (public) | Play on Claude (has the feedback box; private to you until you share it) | Play locally |
+|---|---|---|---|
+| **Stash Valley**: town sim, about 15 min | https://mrmeeseeks.github.io/stash-valley/stash-valley.html | https://claude.ai/artifact/Eu2FV6NjYZ546FUUWogq1N | double-click `stash-valley.html` |
+| **Stash Valley Quest**: RPG, about 25–40 min | https://mrmeeseeks.github.io/stash-valley/stash-valley-rpg.html | https://claude.ai/artifact/8iVsf2e6S7MuewPZ45Y3uz | double-click `stash-valley-rpg.html` |
 
 A backup of the original town game is in `backup/stash-valley-town-v1 (2026-11-27)/`.
 
@@ -43,7 +45,7 @@ A faster version: worries walk toward your house and you click them away, neighb
 ## Files and rebuilding
 - `src/` holds the town modules and `rpg/src/` the RPG modules. They share the data, story, content and report modules, copied into each folder.
 - `python build.py` builds the town game, `python build.py rpg` builds the RPG, and `python build.py all` builds both. Each build also writes an artifact-ready copy to `artifact/`. The build stops if two modules declare the same name.
-- The code is on GitHub at https://github.com/MrMeeseeks/stash-valley. Some things stay out of the repo on purpose (see `.gitignore`): the two source PDFs, `content/inbox/` (full blog text, used only to write summaries), `feedback/inbox/` (raw player notes), `artifact/` (made by `build.py`) and `backup/auto/`.
+- The code is public on GitHub at https://github.com/MrMeeseeks/stash-valley. GitHub Pages serves the start page (`index.html`) and both games from `main`, so each push updates the web versions within a few minutes. Some things stay out of the repo on purpose (see `.gitignore`): the two source PDFs, `content/inbox/` (full blog text, used only to write summaries), `feedback/inbox/` (raw player notes), `artifact/` (made by `build.py`) and `backup/auto/`.
 - Both scheduled tasks commit and push their own changes to GitHub. If the folder has changes nobody has committed yet, they skip the push and name those files in their report. So commit your own edits, or ask Claude to.
 
 ## Bot tests (from the bible)
@@ -70,6 +72,6 @@ Latest town run, 125 games: 0 errors. Endings spread similarly. See the backup's
 ## Not done yet
 - Only English. No Farsi or Spanish, and no right-to-left support.
 - No human playtest yet (the bible asks for 5 players). Phone landscape is unchecked.
-- No content notes or store page. If you publish publicly, keep the "inspired by" credit and ask before using Mr. Money Mustache's name in a title.
+- No content notes or store page. The games are public on GitHub Pages now: keep the "inspired by" credit, and ask before using Mr. Money Mustache's name in a title.
 
 Market and inflation numbers are approximate (real yearly S&P 500 returns, with real monthly moves in 2008, 2009, 2020 and 2022). Not financial advice.

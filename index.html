@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stash Valley: two pixel games about money and fear</title>
+<meta name="description" content="Two free pixel learning games, a town sim and an RPG, about staying invested through scary markets from 2006 to 2026.">
+<style>
+:root{color-scheme:dark;--bg:#151d2e;--bg2:#0e1524;--panel:#1b2540;--panel2:#22305a;--line:#36477a;--line2:#5a6ea8;--text:#eef1f8;--dim:#b8c2d8;--gold:#f2c14e;--gold2:#ffe08a;--green:#62d68f;--coral:#ff7f70;--cyan:#72d6ea;--mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg2);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 40px}
+.scene{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:6px;background:var(--bg)}
+h1{font-family:var(--mono);color:var(--gold2);font-size:clamp(28px,6vw,44px);letter-spacing:2px;margin:22px 0 4px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:62ch}
+.games{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--panel);border:2px solid var(--line);border-radius:6px;color:inherit;text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--gold);background:var(--panel2);outline:none}
+.card h2{font-family:var(--mono);font-size:20px;margin:0}
+.meta{font-family:var(--mono);font-size:13px;color:var(--cyan)}
+.card p{margin:0 0 8px;color:var(--dim)}
+.play{margin-top:auto;align-self:flex-start;padding:8px 14px;font-family:var(--mono);font-weight:700;color:var(--bg2);background:var(--gold);border-radius:4px}
+.card:hover .play,.card:focus-visible .play{background:var(--gold2)}
+.notes{margin:24px 0 0;padding:0;list-style:none;color:var(--dim);font-size:15px}
+.notes li{margin:4px 0}
+.notes li::before{content:"\25B8  ";color:var(--green)}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer p{margin:6px 0}
+a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<main>
+<svg class="scene" viewBox="0 0 160 40" shape-rendering="crispEdges" role="img" aria-label="Pixel mountains over a small valley town at night">
+<g fill="#b8c2d8"><rect x="10" y="6" width="1" height="1"/><rect x="30" y="3" width="1" height="1"/><rect x="60" y="9" width="1" height="1"/><rect x="75" y="5" width="1" height="1"/><rect x="118" y="2" width="1" height="1"/><rect x="150" y="11" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/></g>
+<rect x="128" y="4" width="5" height="5" fill="#ffe08a"/>
+<g fill="#36477a"><rect x="98" y="8" width="4" height="2"/><rect x="96" y="10" width="8" height="2"/><rect x="94" y="12" width="12" height="2"/><rect x="92" y="14" width="16" height="2"/><rect x="90" y="16" width="20" height="2"/><rect x="88" y="18" width="24" height="2"/><rect x="86" y="20" width="28" height="2"/><rect x="84" y="22" width="32" height="2"/><rect x="82" y="24" width="36" height="2"/><rect x="80" y="26" width="40" height="2"/><rect x="78" y="28" width="44" height="2"/></g>
+<g fill="#eef1f8"><rect x="98" y="8" width="4" height="2"/><rect x="96" y="10" width="8" height="2"/></g>
+<g fill="#22305a"><rect x="38" y="12" width="4" height="2"/><rect x="36" y="14" width="8" height="2"/><rect x="34" y="16" width="12" height="2"/><rect x="32" y="18" width="16" height="2"/><rect x="30" y="20" width="20" height="2"/><rect x="28" y="22" width="24" height="2"/><rect x="26" y="24" width="28" height="2"/><rect x="24" y="26" width="32" height="2"/><rect x="22" y="28" width="36" height="2"/><rect x="138" y="18" width="4" height="2"/><rect x="136" y="20" width="8" height="2"/><rect x="134" y="22" width="12" height="2"/><rect x="132" y="24" width="16" height="2"/><rect x="130" y="26" width="20" height="2"/><rect x="128" y="28" width="24" height="2"/></g>
+<g fill="#b8c2d8"><rect x="38" y="12" width="4" height="2"/><rect x="138" y="18" width="4" height="2"/></g>
+<rect x="0" y="30" width="160" height="10" fill="#1f4d38"/>
+<rect x="0" y="30" width="160" height="1" fill="#62d68f"/>
+<rect x="62" y="22" width="8" height="2" fill="#ff7f70"/><rect x="60" y="24" width="12" height="2" fill="#ff7f70"/>
+<rect x="61" y="26" width="10" height="4" fill="#5a6ea8"/><rect x="63" y="27" width="2" height="2" fill="#f2c14e"/><rect x="67" y="27" width="2" height="3" fill="#0e1524"/>
+<rect x="49" y="24" width="5" height="4" fill="#62d68f"/><rect x="51" y="28" width="1" height="2" fill="#8a5a3a"/>
+<rect x="74" y="28" width="3" height="1" fill="#f2c14e"/><rect x="74" y="29" width="3" height="1" fill="#ffe08a"/>
+</svg>
+<h1>STASH VALLEY</h1>
+<p class="lead">Two free pixel games about money and fear. You live from 2006 to 2026 with the real stock market's ups and downs, and learn to stay calm when the news gets scary.</p>
+<div class="games">
+<a class="card" href="stash-valley.html">
+<h2>Stash Valley</h2>
+<span class="meta">Town sim &middot; about 15 min</span>
+<p>Worries walk toward your house and you click them away. Help your neighbors decide, build the town, and choose what to do with your savings.</p>
+<span class="play">Play the town game &#9656;</span>
+</a>
+<a class="card" href="stash-valley-rpg.html">
+<h2>Stash Valley Quest</h2>
+<span class="meta">RPG &middot; 25&ndash;40 min</span>
+<p>Walk around a mountain town as a carpenter. Take on your neighbors' money choices, and fight fear battles using six ways to beat fear.</p>
+<span class="play">Play the RPG &#9656;</span>
+</a>
+</div>
+<ul class="notes">
+<li>Works in any modern browser, on computers and phones.</li>
+<li>Your progress saves in this browser.</li>
+<li>New blog posts become new quests, so the games keep growing.</li>
+</ul>
+<footer>
+<p>Fan-made and not affiliated with Mr. Money Mustache. Inspired by his article <a href="https://www.mrmoneymustache.com/2026/09/25/will-the-ai-bubble-destroy-our-retirement/">&ldquo;Will the AI Bubble Destroy our Retirement?&rdquo;</a> (Sep 25, 2026). Market numbers are approximate. Not financial advice.</p>
+<p><a href="https://github.com/MrMeeseeks/stash-valley">Source code on GitHub</a></p>
+</footer>
+</main>
+</body>
+</html>
