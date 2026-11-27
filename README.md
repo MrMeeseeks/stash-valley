@@ -15,14 +15,14 @@ A backup of the original town game is in `backup/stash-valley-town-v1 (2026-11-2
 Both games grow with the blog. A scheduled task (**Stash Valley: add new blog posts to the games**, daily at about 9:05 AM, while the Claude app is open) does this:
 1. `tools/check_feed.py` reads the blog's RSS feed and finds posts newer than Sep 25, 2026.
 2. Each new post becomes a **post pack** in `content/posts/`: a summary in our own words, a new neighbor quest, 1–3 new worries and a lesson. The rules are in `content/POST-PACK-FORMAT.md`.
-3. `tools/validate_pack.py` checks the pack, `build.py` builds it into both games, and both links are republished at the same URLs.
+3. `tools/validate_pack.py` checks the pack and `build.py` builds it into both games. Then both links are republished at the same URLs, and the change is pushed to GitHub.
 
 In the games, June (or another neighbor) brings a gold-"!" quest titled "New on the blog", and the Journal's **From the blog** tab lists every post with a link to the original. Players who have a game open get the update automatically and keep their progress. Packs are plain data with bounded numbers, so nothing from the blog ever runs as code. To add a pack by hand, write the JSON file and run `python build.py all`.
 
 ## Player feedback loop
 Players press the **speech-bubble button** (key K) in the online games to send a note: bug, confusing, too hard or easy, idea, or liked it.
 - **Where notes go:** each player's notes are saved privately in that game's artifact database. Players see only their own notes, plus a status reply (Fixed, Planned, Thanks, Seen, Not planned, Sent to the owner). Only you, the owner, can read everyone's.
-- **What handles them:** a scheduled task (**Stash Valley: handle player feedback**, every 6 hours while the Claude app is open) reads new notes, makes small safe fixes, tests them with `node tools/qa.js`, republishes both games, replies to each player and reports here. It follows `feedback/HOW-TO-HANDLE-FEEDBACK.md`.
+- **What handles them:** a scheduled task (**Stash Valley: handle player feedback**, every 6 hours while the Claude app is open) reads new notes, makes small safe fixes, tests them with `node tools/qa.js`, republishes both games, pushes the change to GitHub, replies to each player and reports here. It follows `feedback/HOW-TO-HANDLE-FEEDBACK.md`.
 - **What needs you:** big ideas and risky changes go to `feedback/PROPOSALS.md` for your OK. Every run is logged in `feedback/LOG.md`. Before each automatic fix, the task copies the source to `backup/auto/`.
 - **Changelog:** in-game, Journal → **Updates** lists every change ("you said, we did"). The version number is in `content/version.json`.
 - **Who can send notes:** people you share a game with at **Contributor** level or higher. Viewers can play but can't send notes.
@@ -44,6 +44,7 @@ A faster version: worries walk toward your house and you click them away, neighb
 - `src/` holds the town modules and `rpg/src/` the RPG modules. They share the data, story, content and report modules, copied into each folder.
 - `python build.py` builds the town game, `python build.py rpg` builds the RPG, and `python build.py all` builds both. Each build also writes an artifact-ready copy to `artifact/`. The build stops if two modules declare the same name.
 - The code is on GitHub at https://github.com/MrMeeseeks/stash-valley. Some things stay out of the repo on purpose (see `.gitignore`): the two source PDFs, `content/inbox/` (full blog text, used only to write summaries), `feedback/inbox/` (raw player notes), `artifact/` (made by `build.py`) and `backup/auto/`.
+- Both scheduled tasks commit and push their own changes to GitHub. If the folder has changes nobody has committed yet, they skip the push and name those files in their report. So commit your own edits, or ask Claude to.
 
 ## Bot tests (from the bible)
 Open a game and run `SV.botRun(25)` in the browser console. It plays 25 fast games for each of 5 styles: builder, saver, panicky, random and passive.
