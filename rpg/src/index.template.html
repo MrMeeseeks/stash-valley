@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stash Valley Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A pixel RPG about saving, investing, crashes and fear. Fan-made, inspired by Mr. Money Mustache's article 'Will the AI Bubble Destroy our Retirement?'.">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div id="app" class="rpg">
+ <header id="top" aria-label="Your stats">
+  <div class="chip date"><span class="ic" data-ic="cal"></span><div><b id="dateTxt" class="px">Fall 2006</b><small id="ageTxt">Age 1 of 5</small></div></div>
+  <div class="chip" title="Cash in your pocket. It does not grow."><span class="ic" data-ic="coin"></span><div><small>Cash</small><b id="vCash" class="px gold">$0</b></div><span class="tr" id="tCash"></span></div>
+  <div class="chip" title="Your index fund stash. It moves with the whole stock market."><span class="ic" data-ic="chart"></span><div><small>Stash</small><b id="vStash" class="px gold">$0</b></div><span class="tr" id="tStash"></span></div>
+  <div class="chip" title="Stash ÷ (25 × yearly spending). 100% means financially independent."><span class="ic" data-ic="flag"></span><div><small>Freedom</small><b id="vFree" class="px">0%</b></div><div class="mbar"><i id="bFree"></i></div></div>
+  <div class="chip" title="Fear: your Danger Detection Machine. In battles, calm = 100 − fear."><span class="ic" data-ic="fear"></span><div><small>Fear</small><b id="vFear" class="px">0</b></div><div class="mbar fear"><i id="bFear"></i></div></div>
+  <div class="chip" title="Happiness: the total of your happiness pie."><span class="ic" data-ic="heart"></span><div><small>Happiness</small><b id="vHappy" class="px">0</b></div><div class="mbar happy"><i id="bHappy"></i></div></div>
+  <div class="chip" id="chLv"><span class="ic" data-ic="bolt"></span><div><small>Badassity</small><b id="vLv" class="px">Lv 1</b></div><div class="mbar lv"><i id="bLv"></i></div></div>
+ </header>
+ <main id="world" aria-label="Your town">
+  <div class="tools" id="tools" aria-label="Tools">
+   <button class="tb" id="bPause" aria-label="Pause (P)" title="Pause (P)"><span class="ic" data-ic="pause"></span></button>
+   <button class="tb" id="bSound" aria-label="Sound on or off" title="Sound"><span class="ic" data-ic="sound"></span></button>
+   <button class="tb" id="bSave" aria-label="Quick save (Ctrl+S)" title="Quick save (Ctrl+S)"><span class="ic" data-ic="disk"></span></button>
+   <button class="tb" id="bLoad" aria-label="Quick load (F9)" title="Quick load (F9)"><span class="ic" data-ic="folder"></span></button>
+   <button class="tb" id="bFeedback" aria-label="Send feedback (K)" title="Send feedback (K)"><span class="ic" data-ic="chat"></span></button>
+   <button class="tb" id="bJournal" aria-label="Journal (J)" title="Journal (J)"><span class="ic" data-ic="book"></span></button>
+   <button class="tb" id="bSettings" aria-label="Settings" title="Settings"><span class="ic" data-ic="gear"></span></button>
+   <button class="tb" id="bHelp" aria-label="Help (H)" title="Help (H)"><span class="px">?</span></button>
+   <button class="tb" id="bDrawer" aria-label="Show quest log" title="Quest log"><span class="ic" data-ic="list"></span></button>
+  </div>
+  <canvas id="cv" role="img" aria-label="Your town. Walk with WASD, arrow keys, or by clicking. Press E to talk or enter."></canvas>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="hint" hidden><span id="hintTxt"></span><button id="hintX" aria-label="Hide tips">×</button></div>
+  <div id="banner" hidden></div>
+  <div class="dpad" aria-label="Walk buttons"><button data-dir="up" aria-label="Walk up">▲</button><button data-dir="left" aria-label="Walk left">◀</button><button data-dir="right" aria-label="Walk right">▶</button><button data-dir="down" aria-label="Walk down">▼</button></div>
+ </main>
+ <aside id="side" aria-label="Quest log and information">
+  <section class="card" aria-label="Quest log"><div id="goalsBox"></div></section>
+  <section class="card" aria-label="Advisor"><h3>Advisor</h3><p id="advTxt"></p><p id="advMoreTxt" hidden></p><button id="advMore" aria-expanded="false">More</button></section>
+  <section class="card" aria-label="Happiness pie"><h3>Happiness pie</h3><div class="pie"><canvas id="pieCv" width="120" height="120" aria-hidden="true"></canvas><div class="legend" id="pieLeg"></div></div><small class="note">Rough slices from the article. Not scientific.</small></section>
+  <section class="card" aria-label="Stock market"><h3>Stock market &amp; stash</h3><canvas id="mktCv" width="280" height="110" aria-hidden="true"></canvas><div id="mktTxt"></div></section>
+ </aside>
+ <footer id="bar" aria-label="Actions">
+  <div class="prompt"><div class="pline"><span id="chEnergy" class="pips" aria-label="Energy"></span><span id="promptTxt">Walk with WASD or click.</span></div><div class="stats" id="lifeStats"></div></div>
+  <button class="btn primary" id="aAct"><b>Interact <span class="kbd">E</span></b><small>Talk · enter · use</small></button>
+  <button class="btn" id="aSleep"><b>Sleep <span class="kbd">Z</span></b><small id="aSleepS">End the season</small></button>
+  <button class="btn" id="aBuild"><b>Build <span class="kbd">B</span></b><small>Buildings &amp; upgrades</small></button>
+  <button class="btn" id="aJournal"><b>Journal <span class="kbd">J</span></b><small>Decisions &amp; report</small></button>
+ </footer>
+</div>
+<div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" id="dlg"></div></div>
+<div id="sr" class="sr" aria-live="assertive"></div>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

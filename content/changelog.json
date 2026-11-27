@@ -1,0 +1,9 @@
+[
+  {"version": "1.1.0", "date": "2026-11-27", "items": [
+    "New: send feedback from inside the game with the speech-bubble button (online version). Claude reads every note.",
+    "New: when Mr. Money Mustache publishes a new article, it is added to the game as a quest, new worries and a lesson."
+  ]},
+  {"version": "1.0.0", "date": "2026-11-27", "items": [
+    "First release: the town game and the RPG, built from the article Will the AI Bubble Destroy our Retirement?"
+  ]}
+]

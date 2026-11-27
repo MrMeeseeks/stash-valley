@@ -1,0 +1,22 @@
+# Source material we don't own: the article and the Game Bible PDFs
+*.pdf
+
+# Full blog-post text saved by tools/check_feed.py. It's copyrighted, so only our own summaries (content/posts/) go in the repo.
+/content/inbox/
+
+# Raw player feedback read from the game databases. It stays on this computer.
+/feedback/inbox/
+
+# Made by build.py
+/artifact/
+
+# Automatic copies made before feedback fixes. Git history already covers them.
+/backup/auto/
+
+# Python, OS and editor files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json

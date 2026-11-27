@@ -1,0 +1,3 @@
+Backup of the town-sim version of Stash Valley (v1), made 2026-11-27 before the RPG version.
+Play: double-click stash-valley.html. Rebuild: python build.py (inside this folder).
+Published copy: https://claude.ai/artifact/Eu2FV6NjYZ546FUUWogq1N
